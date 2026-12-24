@@ -189,6 +189,12 @@ function renderTeamApp(data) {
   function renderInfoPanel() {
     const selectedTeam = allTeams().find(team => team.id === selectedTeamId);
     return `<section class="content-card">
+      <h2>Toernooiboekje</h2>
+      ${selectedTournament.bookletUrl
+        ? `<a class="booklet-link" href="${escapeHtml(selectedTournament.bookletUrl)}" target="_blank" rel="noopener">Open toernooiboekje</a>`
+        : '<p class="empty">Het toernooiboekje is nog niet beschikbaar. Publiceer de site opnieuw.</p>'}
+    </section>
+    <section class="content-card">
       <h2>Toernooiregels</h2>
       <ul class="rules-list">${selectedTournament.rules.map(rule => `<li>${escapeHtml(rule)}</li>`).join("")}</ul>
     </section>

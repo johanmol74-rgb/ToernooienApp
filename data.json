@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T21:28:48.4123074+00:00",
+  "generatedAt": "2026-12-24T21:32:26.4516741+00:00",
   "activeTournamentId": "e91d86b3-9f49-4f13-96b0-0c3b1789a082",
   "tournaments": [
     {
@@ -7,6 +7,7 @@
       "name": "Schoolkorfbaltoernooi",
       "profile": "school",
       "eventDate": null,
+      "bookletUrl": "boekje-schoolkorfbaltoernooi.html",
       "lunchStartsAt": null,
       "lunchEndsAt": null,
       "rules": [
@@ -22,6 +23,7 @@
       "name": "Slands korfbaltoernooi",
       "profile": "slands",
       "eventDate": null,
+      "bookletUrl": "boekje-slands-korfbaltoernooi.html",
       "lunchStartsAt": null,
       "lunchEndsAt": null,
       "rules": [
@@ -36,6 +38,7 @@
       "name": "Slands toernooi 2027",
       "profile": "slands",
       "eventDate": "2026-12-24",
+      "bookletUrl": "boekje-slands-toernooi-2027.html",
       "lunchStartsAt": "2026-12-24T12:12:00",
       "lunchEndsAt": "2026-12-24T12:56:00",
       "rules": [

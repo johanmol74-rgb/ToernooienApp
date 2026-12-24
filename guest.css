@@ -92,6 +92,8 @@ body[data-view="teams"] .brand { font-size: 1.05rem; }
 .team-tab-panel { display: grid; gap: .75rem; }
 .content-card { min-width: 0; padding: .9rem; border: 1px solid var(--line); border-radius: .85rem; background: white; box-shadow: 0 3px 14px #19372908; }
 .content-card h2 { margin: 0 0 .7rem; color: var(--ink); font-size: 1.05rem; }
+.booklet-link { display: inline-flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; border-radius: .5rem; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
+.booklet-link:hover { background: var(--green-dark); }
 .content-card .match { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
 .content-card .match:last-child { border-bottom: 0; }
 .content-card table { font-size: .88rem; }
