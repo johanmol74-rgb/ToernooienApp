@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T21:36:54.6049122+00:00",
+  "generatedAt": "2026-12-24T21:38:24.9954908+00:00",
   "activeTournamentId": "e91d86b3-9f49-4f13-96b0-0c3b1789a082",
   "tournaments": [
     {
@@ -99,10 +99,10 @@
               "homeTeam": "t3",
               "awayTeamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
               "awayTeam": "tomaatjes",
-              "homeScore": null,
-              "awayScore": null,
-              "homePenalty": null,
-              "awayPenalty": null
+              "homeScore": 3,
+              "awayScore": 1,
+              "homePenalty": 4,
+              "awayPenalty": 7
             },
             {
               "id": "db10dac5-e989-4b5f-a175-6cebadcbd693",
@@ -251,6 +251,18 @@
           ],
           "standings": [
             {
+              "teamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "team": "t3",
+              "played": 1,
+              "wins": 1,
+              "draws": 0,
+              "losses": 0,
+              "goalsFor": 3,
+              "goalsAgainst": 1,
+              "goalDifference": 2,
+              "points": 2
+            },
+            {
               "teamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
               "team": "arie",
               "played": 0,
@@ -265,30 +277,6 @@
             {
               "teamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
               "team": "t1",
-              "played": 0,
-              "wins": 0,
-              "draws": 0,
-              "losses": 0,
-              "goalsFor": 0,
-              "goalsAgainst": 0,
-              "goalDifference": 0,
-              "points": 0
-            },
-            {
-              "teamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
-              "team": "t3",
-              "played": 0,
-              "wins": 0,
-              "draws": 0,
-              "losses": 0,
-              "goalsFor": 0,
-              "goalsAgainst": 0,
-              "goalDifference": 0,
-              "points": 0
-            },
-            {
-              "teamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
-              "team": "tomaatjes",
               "played": 0,
               "wins": 0,
               "draws": 0,
@@ -309,39 +297,51 @@
               "goalsAgainst": 0,
               "goalDifference": 0,
               "points": 0
+            },
+            {
+              "teamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "team": "tomaatjes",
+              "played": 1,
+              "wins": 0,
+              "draws": 0,
+              "losses": 1,
+              "goalsFor": 1,
+              "goalsAgainst": 3,
+              "goalDifference": -2,
+              "points": 0
             }
           ],
           "penaltyStandings": [
             {
               "rank": 1,
+              "teamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "team": "tomaatjes",
+              "recorded": 1,
+              "scored": 7
+            },
+            {
+              "rank": 2,
+              "teamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "team": "t3",
+              "recorded": 1,
+              "scored": 4
+            },
+            {
+              "rank": 3,
               "teamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
               "team": "arie",
               "recorded": 0,
               "scored": 0
             },
             {
-              "rank": 1,
+              "rank": 3,
               "teamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
               "team": "t1",
               "recorded": 0,
               "scored": 0
             },
             {
-              "rank": 1,
-              "teamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
-              "team": "t3",
-              "recorded": 0,
-              "scored": 0
-            },
-            {
-              "rank": 1,
-              "teamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
-              "team": "tomaatjes",
-              "recorded": 0,
-              "scored": 0
-            },
-            {
-              "rank": 1,
+              "rank": 3,
               "teamId": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
               "team": "vallende sterren",
               "recorded": 0,
