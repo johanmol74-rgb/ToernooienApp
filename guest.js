@@ -46,6 +46,9 @@ function renderDashboard(data) {
   tournamentSelect.innerHTML = data.tournaments.map(tournament =>
     `<option value="${escapeHtml(tournament.id)}">${escapeHtml(tournament.name)}</option>`
   ).join("");
+  if (data.tournaments.some(tournament => tournament.id === data.activeTournamentId)) {
+    tournamentSelect.value = data.activeTournamentId;
+  }
 
   function showDivision() {
     selectedTournament = data.tournaments.find(tournament => tournament.id === tournamentSelect.value) || data.tournaments[0];
