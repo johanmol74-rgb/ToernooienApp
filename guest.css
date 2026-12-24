@@ -20,11 +20,13 @@ a { color: var(--green); }
 .brand span { color: #d9ebe2; font-weight: 500; }
 .guest-header nav { display: flex; flex-wrap: wrap; gap: .75rem; }
 .guest-header nav a { color: white; text-decoration: none; }
-body[data-view="dashboard"] .guest-header nav { display: none; }
+body[data-view="dashboard"] .guest-header nav,
+body[data-view="teams"] .guest-header nav { display: none; }
 main { max-width: 1300px; margin: 1.25rem auto; padding: 0 1rem 2rem; }
 .loading { padding: 1rem; }
 .guest-footer { max-width: 1300px; margin: 1rem auto; padding: 1rem; color: var(--muted); font-size: .9rem; }
 .guest-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: start; gap: 1rem; }
+body[data-view="dashboard"] .guest-layout { grid-template-columns: minmax(0, 1fr); }
 .app-qr, .panel, .division-card { border: 1px solid var(--line); border-radius: .9rem; background: var(--paper); box-shadow: 0 4px 18px #1937290a; }
 .app-qr { position: sticky; top: 1rem; padding: 1rem; text-align: center; }
 .app-qr h2 { margin: 0; color: var(--green); font-size: 1.15rem; }
@@ -43,7 +45,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .presentation-title { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 0 0 1rem; }
 .presentation-title h1 { margin: 0; color: var(--green); font-size: clamp(1.7rem, 3vw, 2.6rem); }
 .presentation-title p { margin: 0; color: var(--muted); }
-.dashboard-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem; }
+.dashboard-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; gap: 1rem; }
+.dashboard-columns .app-qr { position: static; width: min(100%, 220px); }
 .panel h2, .division-card h2 { margin: 0 0 .75rem; color: var(--green); }
 .panel h3 { margin: 1rem 0 .5rem; color: var(--green); }
 .match-list { display: grid; gap: .55rem; }
@@ -120,6 +123,7 @@ body[data-view="teams"] .brand { font-size: 1.05rem; }
   .app-qr h2, .app-qr p, .app-qr a { grid-column: 1; }
   .app-qr svg { grid-column: 2; grid-row: 1 / span 3; }
   .dashboard-columns { grid-template-columns: 1fr; }
+  .dashboard-columns .app-qr { width: 100%; }
 }
 
 @media (max-width: 560px) {

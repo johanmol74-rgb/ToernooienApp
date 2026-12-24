@@ -31,6 +31,8 @@ function renderDashboard(data) {
     return;
   }
 
+  const qrCode = document.querySelector(".app-qr");
+  if (!qrCode) throw new Error("De QR-code voor de telefoon-app ontbreekt.");
   let divisionIndex = 0;
   function showDivision() {
     const divisions = selectedTournament.divisions;
@@ -55,14 +57,16 @@ function renderDashboard(data) {
     <div class="dashboard-columns">
       <section class="panel"><h2>Programma</h2><div class="match-list">
         ${upcoming.length ? upcoming.map(matchCard).join("") : '<p class="empty">Alle wedstrijden zijn gespeeld.</p>'}
-      </div><h3>Laatste uitslagen</h3><div class="match-list">
-        ${completed.length ? completed.slice().reverse().slice(0, 5).map(matchCard).join("") : '<p class="empty">Er zijn nog geen uitslagen.</p>'}
       </div></section>
       <section class="panel"><h2>Stand</h2><div class="table-wrap"><table>
         <thead><tr><th>#</th><th>Team</th><th>G</th><th>W</th><th>G</th><th>V</th><th>Saldo</th><th>Pnt</th></tr></thead>
         <tbody>${standings || '<tr><td colspan="8">Nog geen teams in deze poule.</td></tr>'}</tbody>
       </table></div></section>
+      <section class="panel dashboard-results"><h2>Laatste uitslagen</h2><div class="match-list">
+        ${completed.length ? completed.slice().reverse().slice(0, 5).map(matchCard).join("") : '<p class="empty">Er zijn nog geen uitslagen.</p>'}
+      </div></section>
     </div>`;
+    content.querySelector(".dashboard-columns").append(qrCode);
   }
 
   showDivision();
