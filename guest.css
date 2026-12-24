@@ -65,6 +65,45 @@ th { background: var(--soft); color: var(--green); }
 .team-highlight { background: #e8f0ec; }
 footer { max-width: 1300px; margin: 0 auto; padding: 0 1rem 1.5rem; color: var(--muted); font-size: .9rem; }
 
+body[data-view="teams"] .guest-layout { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+body[data-view="teams"] .guest-header { padding-top: .7rem; padding-bottom: .7rem; }
+body[data-view="teams"] .brand { font-size: 1.05rem; }
+.team-app { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+.team-app-heading { padding: .5rem .25rem .9rem; }
+.team-app-heading .eyebrow { margin: 0; color: var(--green); }
+.team-app-heading h1 { margin: .15rem 0; color: var(--ink); font-size: clamp(1.55rem, 6vw, 2rem); line-height: 1.2; }
+.team-app-heading > p:last-child { margin: .25rem 0 0; color: var(--muted); }
+.team-picker { padding: .9rem; }
+.team-picker > label { display: block; margin-bottom: .35rem; font-size: .88rem; color: var(--muted); }
+.team-picker-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
+.team-picker-row select { min-width: 0; font-weight: 700; }
+.favorite-toggle { border-color: #e3c66e; background: #fff9e6; color: #765a00; font-weight: 700; white-space: nowrap; }
+.favorite-toggle.is-favorite { border-color: var(--green); background: #e8f0ec; color: var(--green); }
+.favorite-toggle:disabled { opacity: .5; }
+.favorite-teams { display: flex; gap: .45rem; overflow-x: auto; margin-top: .65rem; padding-bottom: .15rem; }
+.favorite-chip { display: inline-flex; flex: 0 0 auto; align-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); }
+.favorite-chip button { min-height: 2rem; padding: .25rem .55rem; border: 0; background: transparent; color: var(--green); font-size: .84rem; }
+.favorite-chip .favorite-team-remove { padding-right: .65rem; color: var(--muted); font-size: 1.1rem; }
+.favorite-hint { padding: .3rem .1rem; color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.team-tabs { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: .2rem; margin: .7rem 0; padding: .3rem; padding-bottom: calc(.3rem + env(safe-area-inset-bottom)); border: 1px solid var(--line); border-radius: .8rem; background: #ffffffed; box-shadow: 0 4px 18px #19372918; backdrop-filter: blur(12px); }
+.team-tabs button { min-height: 2.8rem; border: 0; border-radius: .55rem; background: transparent; color: var(--muted); font-weight: 700; }
+.team-tabs button[aria-selected="true"] { background: var(--green); color: white; }
+.team-tab-panel { display: grid; gap: .75rem; }
+.content-card { min-width: 0; padding: .9rem; border: 1px solid var(--line); border-radius: .85rem; background: white; box-shadow: 0 3px 14px #19372908; }
+.content-card h2 { margin: 0 0 .7rem; color: var(--ink); font-size: 1.05rem; }
+.content-card .match { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+.content-card .match:last-child { border-bottom: 0; }
+.content-card table { font-size: .88rem; }
+.content-card th, .content-card td { padding: .5rem .35rem; }
+.team-highlight { background: #e8f0ec; font-weight: 700; }
+.rules-list { display: grid; gap: .65rem; margin: 0; padding-left: 1.2rem; }
+.rules-list li { padding-left: .2rem; }
+.team-details { margin: 0; }
+.team-details div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.team-details div:last-child { border: 0; }
+.team-details dt { color: var(--muted); }
+.team-details dd { margin: 0; font-weight: 700; text-align: right; }
+
 @media (min-width: 1050px) {
   body[data-view="dashboard"] main { min-height: calc(100vh - 130px); }
   body[data-view="dashboard"] .presentation-title h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
@@ -85,4 +124,7 @@ footer { max-width: 1300px; margin: 0 auto; padding: 0 1rem 1.5rem; color: var(-
   .team-controls { grid-template-columns: 1fr; }
   .presentation-title { align-items: start; flex-direction: column; }
   .app-qr { grid-template-columns: minmax(0, 1fr) 105px; }
+  .team-picker-row { grid-template-columns: 1fr; }
+  .team-app .match-top { font-size: .78rem; }
+  .team-app .match-teams { align-items: start; font-size: .9rem; }
 }

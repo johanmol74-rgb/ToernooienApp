@@ -9,6 +9,9 @@ const dateTime = value => new Date(value).toLocaleTimeString("nl-NL", {
   hour: "2-digit",
   minute: "2-digit"
 });
+const dateLabel = value => value
+  ? new Date(`${value}T12:00:00`).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })
+  : "Toernooidatum volgt";
 
 const scoreText = game => game.homeScore === null || game.awayScore === null
   ? "Nog niet gespeeld"
@@ -62,7 +65,7 @@ function renderDashboard(data) {
       <td>${row.goalDifference}</td><td><strong>${row.points}</strong></td>
     </tr>`).join("");
     presentation.innerHTML = `<div class="presentation-title">
-      <div><p>${escapeHtml(selectedTournament.name)}${selectedTournament.eventDate ? ` · ${escapeHtml(selectedTournament.eventDate)}` : ""}</p><h1>${escapeHtml(division.name)}</h1></div>
+      <div><p>${escapeHtml(selectedTournament.name)} · ${escapeHtml(dateLabel(selectedTournament.eventDate))}</p><h1>${escapeHtml(division.name)}</h1></div>
       <p>Poule ${divisionIndex + 1} van ${divisions.length}</p>
     </div>
     <div class="dashboard-columns">
@@ -116,46 +119,36 @@ function renderTeamApp(data) {
     footer.textContent = "Favorieten konden niet worden geladen. De browseropslag is niet beschikbaar.";
   }
 
-  content.innerHTML = `<section class="panel">
-    <h1>${escapeHtml(selectedTournament.name)}</h1>
-    <p>${selectedTournament.eventDate ? escapeHtml(selectedTournament.eventDate) : "Toernooidatum volgt"}</p>
-    <div class="team-controls">
-      <label>Geselecteerd team<select id="selected-team"></select></label>
-      <div><strong>Favoriete teams</strong><div id="team-favorites" class="favorites"></div></div>
-    </div>
-  </section>
-  <div id="team-results" class="team-app-grid"></div>
-  <section class="panel"><h2>Toernooiregels en informatie</h2><ul id="tournament-rules"></ul></section>`;
-
-  const selectedTeamSelect = document.querySelector("#selected-team");
-  const favorites = document.querySelector("#team-favorites");
-  const results = document.querySelector("#team-results");
-  document.querySelector("#tournament-rules").innerHTML = selectedTournament.rules
-    .map(rule => `<li>${escapeHtml(rule)}</li>`).join("");
+  let selectedTeamId = "";
+  let favoriteIds = new Set();
+  let activeTab = "schedule";
+  content.innerHTML = `<div class="team-app">
+    <section class="team-app-heading">
+      <p class="eyebrow">Toernooi</p>
+      <h1>${escapeHtml(selectedTournament.name)}</h1>
+      <p>${escapeHtml(dateLabel(selectedTournament.eventDate))}</p>
+    </section>
+    <section class="team-picker panel">
+      <label for="selected-team">Mijn team</label>
+      <div class="team-picker-row">
+        <select id="selected-team"></select>
+        <button id="toggle-team-favorite" class="favorite-toggle" type="button" aria-pressed="false">☆ Volg team</button>
+      </div>
+      <div id="favorite-teams" class="favorite-teams"></div>
+    </section>
+    <nav class="team-tabs" role="tablist" aria-label="Toernooi-informatie">
+      <button id="tab-schedule" type="button" role="tab" data-tab="schedule" aria-selected="true">Programma</button>
+      <button id="tab-standings" type="button" role="tab" data-tab="standings" aria-selected="false">Stand</button>
+      <button id="tab-info" type="button" role="tab" data-tab="info" aria-selected="false">Info</button>
+    </nav>
+    <section id="team-tab-panel" class="team-tab-panel" role="tabpanel"></section>
+  </div>`;
 
   function allTeams() {
     return selectedTournament.divisions.flatMap(division => division.teams);
   }
 
-  function renderSelection() {
-    const teams = allTeams();
-    const saved = preferences[selectedTournament.id] || {};
-    const selectedTeamId = teams.some(team => team.id === saved.selectedTeamId)
-      ? saved.selectedTeamId
-      : teams[0]?.id || "";
-    const favoriteIds = new Set((saved.favoriteIds || []).filter(id => teams.some(team => team.id === id)));
-    selectedTeamSelect.innerHTML = teams.map(team =>
-      `<option value="${escapeHtml(team.id)}">${escapeHtml(team.name)} · ${escapeHtml(team.division)}</option>`
-    ).join("");
-    selectedTeamSelect.value = selectedTeamId;
-    favorites.innerHTML = teams.map(team => `<label class="favorite">
-      <input type="checkbox" value="${escapeHtml(team.id)}" ${favoriteIds.has(team.id) ? "checked" : ""}>
-      <span>${escapeHtml(team.name)}</span>
-    </label>`).join("") || '<span class="empty">Er zijn nog geen teams.</span>';
-    renderTeamInfo(selectedTeamId, favoriteIds);
-  }
-
-  function savePreferences(selectedTeamId, favoriteIds) {
+  function persistPreferences() {
     preferences[selectedTournament.id] = { selectedTeamId, favoriteIds: [...favoriteIds] };
     try {
       localStorage.setItem("toernooien-team-app", JSON.stringify(preferences));
@@ -164,46 +157,127 @@ function renderTeamApp(data) {
     }
   }
 
-  function renderTeamInfo(selectedTeamId, favoriteIds) {
+  function updateTeamPicker() {
     const teams = allTeams();
-    const shownIds = new Set([...favoriteIds, ...(selectedTeamId ? [selectedTeamId] : [])]);
+    const saved = preferences[selectedTournament.id] || {};
+    selectedTeamId = teams.some(team => team.id === selectedTeamId)
+      ? selectedTeamId
+      : teams.some(team => team.id === saved.selectedTeamId)
+        ? saved.selectedTeamId
+        : teams[0]?.id || "";
+    favoriteIds = new Set([...favoriteIds, ...(saved.favoriteIds || [])].filter(id => teams.some(team => team.id === id)));
+    const selectedTeam = teams.find(team => team.id === selectedTeamId);
+    document.querySelector("#selected-team").innerHTML = teams.map(team =>
+      `<option value="${escapeHtml(team.id)}">${escapeHtml(team.name)} · ${escapeHtml(team.division)}</option>`
+    ).join("");
+    document.querySelector("#selected-team").value = selectedTeamId;
+    const favoriteTeams = teams.filter(team => favoriteIds.has(team.id));
+    document.querySelector("#favorite-teams").innerHTML = favoriteTeams.map(team => `
+      <span class="favorite-chip">
+        <button type="button" class="favorite-team-select" data-team-id="${team.id}">★ ${escapeHtml(team.name)}</button>
+        <button type="button" class="favorite-team-remove" data-team-id="${team.id}" aria-label="Verwijder ${escapeHtml(team.name)} uit favorieten">×</button>
+      </span>`).join("") || '<span class="favorite-hint">Tik op “Volg team” om teams hier te bewaren.</span>';
+    const favoriteButton = document.querySelector("#toggle-team-favorite");
+    const isFavorite = selectedTeamId && favoriteIds.has(selectedTeamId);
+    favoriteButton.setAttribute("aria-pressed", String(Boolean(isFavorite)));
+    favoriteButton.classList.toggle("is-favorite", Boolean(isFavorite));
+    favoriteButton.textContent = isFavorite ? "★ Gevolgd" : "☆ Volg team";
+    favoriteButton.disabled = !selectedTeam;
+    updateActiveTab();
+  }
+
+  function renderSchedulePanel(shownIds) {
     const matchGames = selectedTournament.divisions
       .flatMap(division => division.games)
       .filter(game => shownIds.has(game.homeTeamId) || shownIds.has(game.awayTeamId))
       .sort((left, right) => new Date(left.startsAt) - new Date(right.startsAt));
-    const teamStandings = selectedTournament.divisions.flatMap(division =>
-      division.standings.map((row, index) => ({
-        ...row,
-        division: division.name,
-        rank: index + 1,
-        teamId: row.teamId
-      })).filter(row => shownIds.has(row.teamId))
-    );
-    const labels = teams.filter(team => shownIds.has(team.id)).map(team => escapeHtml(team.name));
-    results.innerHTML = `<p class="empty">We tonen wedstrijden en standen voor: ${labels.join(", ") || "selecteer een team"}.</p>
-      <section class="panel"><h2>Programma en uitslagen</h2><div class="match-list">
-        ${matchGames.length ? matchGames.map(matchCard).join("") : '<p class="empty">Voor deze teams zijn nog geen wedstrijden gepubliceerd.</p>'}
-      </div></section>
-      <section class="panel"><h2>Stand</h2><div class="table-wrap"><table>
-        <thead><tr><th>Poule</th><th>#</th><th>Team</th><th>G</th><th>Saldo</th><th>Pnt</th></tr></thead>
-        <tbody>${teamStandings.map(row => `<tr class="${row.teamId === selectedTeamId ? "team-highlight" : ""}">
-          <td>${escapeHtml(row.division)}</td><td>${row.rank}</td><td>${escapeHtml(row.team)}</td>
-          <td>${row.played}</td><td>${row.goalDifference}</td><td><strong>${row.points}</strong></td>
-        </tr>`).join("") || '<tr><td colspan="6">Nog geen standen beschikbaar.</td></tr>'}</tbody>
-      </table></div></section>`;
+    const upcoming = matchGames.filter(game => game.homeScore === null || game.awayScore === null);
+    const completed = matchGames.filter(game => game.homeScore !== null && game.awayScore !== null).reverse();
+    return `<section class="content-card">
+      <h2>Programma</h2>
+      <div class="match-list">${upcoming.length ? upcoming.map(matchCard).join("") : '<p class="empty">Geen wedstrijden meer op het programma.</p>'}</div>
+    </section>
+    <section class="content-card">
+      <h2>Uitslagen</h2>
+      <div class="match-list">${completed.length ? completed.map(matchCard).join("") : '<p class="empty">Er zijn nog geen uitslagen.</p>'}</div>
+    </section>`;
   }
 
-  selectedTeamSelect.addEventListener("change", () => {
-    const favoriteIds = new Set([...favorites.querySelectorAll("input:checked")].map(input => input.value));
-    savePreferences(selectedTeamSelect.value, favoriteIds);
-    renderTeamInfo(selectedTeamSelect.value, favoriteIds);
+  function renderStandingsPanel(shownIds) {
+    const divisions = selectedTournament.divisions.filter(division =>
+      division.teams.some(team => shownIds.has(team.id)));
+    return divisions.map(division => `<section class="content-card">
+      <h2>${escapeHtml(division.name)}</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Team</th><th>G</th><th>Saldo</th><th>Pnt</th></tr></thead>
+        <tbody>${division.standings.map((row, index) => `<tr class="${shownIds.has(row.teamId) ? "team-highlight" : ""}">
+          <td>${index + 1}</td><td>${escapeHtml(row.team)}</td><td>${row.played}</td>
+          <td>${row.goalDifference}</td><td><strong>${row.points}</strong></td>
+        </tr>`).join("") || '<tr><td colspan="5">Nog geen standen beschikbaar.</td></tr>'}</tbody>
+      </table></div>
+    </section>`).join("") || '<section class="content-card empty">Selecteer een team om de poulestand te bekijken.</section>';
+  }
+
+  function renderInfoPanel() {
+    const selectedTeam = allTeams().find(team => team.id === selectedTeamId);
+    return `<section class="content-card">
+      <h2>Toernooiregels</h2>
+      <ul class="rules-list">${selectedTournament.rules.map(rule => `<li>${escapeHtml(rule)}</li>`).join("")}</ul>
+    </section>
+    ${selectedTeam ? `<section class="content-card">
+      <h2>Mijn team</h2>
+      <dl class="team-details">
+        <div><dt>Team</dt><dd>${escapeHtml(selectedTeam.name)}</dd></div>
+        <div><dt>Poule</dt><dd>${escapeHtml(selectedTeam.division)}</dd></div>
+        <div><dt>Groep</dt><dd>${escapeHtml(selectedTeam.groupName || "–")}</dd></div>
+        <div><dt>Veldtype</dt><dd>${escapeHtml(selectedTeam.fieldType)}</dd></div>
+      </dl>
+    </section>` : ""}`;
+  }
+
+  function updateActiveTab() {
+    const shownIds = new Set([...favoriteIds, ...(selectedTeamId ? [selectedTeamId] : [])]);
+    document.querySelectorAll(".team-tabs [role=tab]").forEach(button => {
+      const selected = button.dataset.tab === activeTab;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    });
+    const panel = document.querySelector("#team-tab-panel");
+    panel.setAttribute("aria-labelledby", `tab-${activeTab}`);
+    if (activeTab === "schedule") panel.innerHTML = renderSchedulePanel(shownIds);
+    if (activeTab === "standings") panel.innerHTML = renderStandingsPanel(shownIds);
+    if (activeTab === "info") panel.innerHTML = renderInfoPanel();
+  }
+
+  content.addEventListener("change", event => {
+    if (event.target.id !== "selected-team") return;
+    selectedTeamId = event.target.value;
+    persistPreferences();
+    updateTeamPicker();
   });
-  favorites.addEventListener("change", () => {
-    const favoriteIds = new Set([...favorites.querySelectorAll("input:checked")].map(input => input.value));
-    savePreferences(selectedTeamSelect.value, favoriteIds);
-    renderTeamInfo(selectedTeamSelect.value, favoriteIds);
+  content.addEventListener("click", event => {
+    const tab = event.target.closest("[data-tab]");
+    if (tab) {
+      activeTab = tab.dataset.tab;
+      updateActiveTab();
+      return;
+    }
+    const favoriteTeam = event.target.closest(".favorite-team-select");
+    const removeFavorite = event.target.closest(".favorite-team-remove");
+    const favoriteButton = event.target.closest("#toggle-team-favorite");
+    if (favoriteTeam) selectedTeamId = favoriteTeam.dataset.teamId;
+    if (favoriteButton) {
+      if (favoriteIds.has(selectedTeamId)) favoriteIds.delete(selectedTeamId);
+      else if (selectedTeamId) favoriteIds.add(selectedTeamId);
+    }
+    if (removeFavorite) favoriteIds.delete(removeFavorite.dataset.teamId);
+    if (favoriteTeam || removeFavorite || favoriteButton) {
+      persistPreferences();
+      updateTeamPicker();
+    }
   });
-  renderSelection();
+
+  updateTeamPicker();
 }
 
 fetch("data.json", { cache: "no-store" })
