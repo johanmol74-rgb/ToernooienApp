@@ -1,0 +1,563 @@
+{
+  "generatedAt": "2026-12-24T21:12:39.9164564+00:00",
+  "activeTournamentId": "e91d86b3-9f49-4f13-96b0-0c3b1789a082",
+  "tournaments": [
+    {
+      "id": "cd570665-fc32-47fe-ac8e-b2b669f1e652",
+      "name": "Schoolkorfbaltoernooi",
+      "profile": "school",
+      "eventDate": null,
+      "lunchStartsAt": null,
+      "lunchEndsAt": null,
+      "rules": [
+        "Wedstrijdduur: groep 3 t/m 5 speelt 2\u00D710 minuten met 3 minuten rust; groep 6 t/m 8 speelt 2\u00D713 minuten.",
+        "Puntentelling: winst 2 punten, gelijkspel 1 punt en verlies 0 punten.",
+        "Finales: bij een poule spelen nummer 1 en 2; bij meerdere poules plaatsen de twee beste poulewinnaars zich. Vergelijking gaat op punten per wedstrijd, doelsaldo per wedstrijd en doelpunten voor per wedstrijd.",
+        "De gezamenlijke middagpauze is een volledige ronde waarin geen wedstrijden worden gespeeld."
+      ],
+      "divisions": []
+    },
+    {
+      "id": "0ee12dc7-ae4f-4f85-947e-af0891e54bf4",
+      "name": "Slands korfbaltoernooi",
+      "profile": "slands",
+      "eventDate": null,
+      "lunchStartsAt": null,
+      "lunchEndsAt": null,
+      "rules": [
+        "Wedstrijdduur: 2\u00D712 minuten. Plan 20 minuten rust tussen de rondes.",
+        "Puntentelling: winst 2 punten, gelijkspel 1 punt en verlies 0 punten.",
+        "Finales: bij een poule spelen nummer 1 en 2; bij meerdere poules plaatsen de twee beste poulewinnaars zich. Vergelijking gaat op punten per wedstrijd, doelsaldo per wedstrijd en doelpunten voor per wedstrijd."
+      ],
+      "divisions": []
+    },
+    {
+      "id": "e91d86b3-9f49-4f13-96b0-0c3b1789a082",
+      "name": "Slands toernooi 2027",
+      "profile": "slands",
+      "eventDate": "2026-12-24",
+      "lunchStartsAt": "2026-12-24T12:12:00",
+      "lunchEndsAt": "2026-12-24T12:56:00",
+      "rules": [
+        "Wedstrijdduur: 2\u00D712 minuten. Plan 20 minuten rust tussen de rondes.",
+        "Puntentelling: winst 2 punten, gelijkspel 1 punt en verlies 0 punten.",
+        "Finales: bij een poule spelen nummer 1 en 2; bij meerdere poules plaatsen de twee beste poulewinnaars zich. Vergelijking gaat op punten per wedstrijd, doelsaldo per wedstrijd en doelpunten voor per wedstrijd.",
+        "Middagpauze: 12:12 - 12:56."
+      ],
+      "divisions": [
+        {
+          "name": "Slands - Poule A",
+          "teams": [
+            {
+              "id": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
+              "name": "arie",
+              "groupName": "Slands",
+              "division": "Slands - Poule A",
+              "fieldType": "groot"
+            },
+            {
+              "id": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
+              "name": "t1",
+              "groupName": "Slands",
+              "division": "Slands - Poule A",
+              "fieldType": "groot"
+            },
+            {
+              "id": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "name": "t3",
+              "groupName": "Slands",
+              "division": "Slands - Poule A",
+              "fieldType": "groot"
+            },
+            {
+              "id": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "name": "tomaatjes",
+              "groupName": "Slands",
+              "division": "Slands - Poule A",
+              "fieldType": "groot"
+            },
+            {
+              "id": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
+              "name": "vallende sterren",
+              "groupName": "Slands",
+              "division": "Slands - Poule A",
+              "fieldType": "groot"
+            }
+          ],
+          "games": [
+            {
+              "id": "22c52178-7a74-40e8-8557-f6d7f84b754f",
+              "division": "Slands - Poule A",
+              "round": 1,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T10:00:00",
+              "court": "Veld 1",
+              "homeTeamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
+              "homeTeam": "t1",
+              "awayTeamId": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
+              "awayTeam": "vallende sterren",
+              "homeScore": 1,
+              "awayScore": 2,
+              "homePenalty": 5,
+              "awayPenalty": 3
+            },
+            {
+              "id": "d5c3f18f-3e5a-4186-8b71-85525cd4f13b",
+              "division": "Slands - Poule A",
+              "round": 1,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T10:00:00",
+              "court": "Veld 2",
+              "homeTeamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "homeTeam": "t3",
+              "awayTeamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "awayTeam": "tomaatjes",
+              "homeScore": 3,
+              "awayScore": 4,
+              "homePenalty": 5,
+              "awayPenalty": 3
+            },
+            {
+              "id": "28473280-9ff0-4f34-a28b-fcf002920358",
+              "division": "Slands - Poule A",
+              "round": 3,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T11:28:00",
+              "court": "Veld 2",
+              "homeTeamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "homeTeam": "t3",
+              "awayTeamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
+              "awayTeam": "t1",
+              "homeScore": 4,
+              "awayScore": 4,
+              "homePenalty": 3,
+              "awayPenalty": 2
+            },
+            {
+              "id": "4f0052c3-f7aa-4ac4-b089-0892bbdbc878",
+              "division": "Slands - Poule A",
+              "round": 3,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T11:28:00",
+              "court": "Veld 1",
+              "homeTeamId": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
+              "homeTeam": "vallende sterren",
+              "awayTeamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
+              "awayTeam": "arie",
+              "homeScore": 6,
+              "awayScore": 4,
+              "homePenalty": 4,
+              "awayPenalty": 5
+            },
+            {
+              "id": "e520c1ee-c7fe-4a13-9746-55c16d953c6d",
+              "division": "Slands - Poule A",
+              "round": 6,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T13:40:00",
+              "court": "Veld 2",
+              "homeTeamId": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
+              "homeTeam": "vallende sterren",
+              "awayTeamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "awayTeam": "t3",
+              "homeScore": 4,
+              "awayScore": 3,
+              "homePenalty": 3,
+              "awayPenalty": 2
+            },
+            {
+              "id": "fea82884-cc38-4eb3-a0ab-defeee6b3e76",
+              "division": "Slands - Poule A",
+              "round": 6,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T13:40:00",
+              "court": "Veld 1",
+              "homeTeamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
+              "homeTeam": "arie",
+              "awayTeamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "awayTeam": "tomaatjes",
+              "homeScore": 4,
+              "awayScore": 3,
+              "homePenalty": 3,
+              "awayPenalty": 3
+            },
+            {
+              "id": "07cc545a-dff8-4fad-b798-5bd09fe9b3d9",
+              "division": "Slands - Poule A",
+              "round": 8,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T15:08:00",
+              "court": "Veld 1",
+              "homeTeamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "homeTeam": "t3",
+              "awayTeamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
+              "awayTeam": "arie",
+              "homeScore": 4,
+              "awayScore": 4,
+              "homePenalty": 4,
+              "awayPenalty": 3
+            },
+            {
+              "id": "c6f4436b-a369-4f04-8e72-d16af628b4ab",
+              "division": "Slands - Poule A",
+              "round": 8,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T15:08:00",
+              "court": "Veld 2",
+              "homeTeamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
+              "homeTeam": "t1",
+              "awayTeamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "awayTeam": "tomaatjes",
+              "homeScore": 3,
+              "awayScore": 3,
+              "homePenalty": 3,
+              "awayPenalty": 3
+            },
+            {
+              "id": "a11e2dea-5dc4-4411-84e0-b7e0b8e81b71",
+              "division": "Slands - Poule A",
+              "round": 9,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T15:52:00",
+              "court": "Veld 1",
+              "homeTeamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
+              "homeTeam": "arie",
+              "awayTeamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
+              "awayTeam": "t1",
+              "homeScore": 4,
+              "awayScore": 4,
+              "homePenalty": 4,
+              "awayPenalty": 3
+            },
+            {
+              "id": "f29f0134-d2b7-4201-88c6-6e95c4e5eb89",
+              "division": "Slands - Poule A",
+              "round": 9,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T15:52:00",
+              "court": "Veld 2",
+              "homeTeamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "homeTeam": "tomaatjes",
+              "awayTeamId": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
+              "awayTeam": "vallende sterren",
+              "homeScore": 4,
+              "awayScore": 3,
+              "homePenalty": 3,
+              "awayPenalty": 2
+            }
+          ],
+          "standings": [
+            {
+              "teamId": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
+              "team": "vallende sterren",
+              "played": 4,
+              "wins": 3,
+              "draws": 0,
+              "losses": 1,
+              "goalsFor": 15,
+              "goalsAgainst": 12,
+              "goalDifference": 3,
+              "points": 6
+            },
+            {
+              "teamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "team": "tomaatjes",
+              "played": 4,
+              "wins": 2,
+              "draws": 1,
+              "losses": 1,
+              "goalsFor": 14,
+              "goalsAgainst": 13,
+              "goalDifference": 1,
+              "points": 5
+            },
+            {
+              "teamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
+              "team": "arie",
+              "played": 4,
+              "wins": 1,
+              "draws": 2,
+              "losses": 1,
+              "goalsFor": 16,
+              "goalsAgainst": 17,
+              "goalDifference": -1,
+              "points": 4
+            },
+            {
+              "teamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
+              "team": "t1",
+              "played": 4,
+              "wins": 0,
+              "draws": 3,
+              "losses": 1,
+              "goalsFor": 12,
+              "goalsAgainst": 13,
+              "goalDifference": -1,
+              "points": 3
+            },
+            {
+              "teamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "team": "t3",
+              "played": 4,
+              "wins": 0,
+              "draws": 2,
+              "losses": 2,
+              "goalsFor": 14,
+              "goalsAgainst": 16,
+              "goalDifference": -2,
+              "points": 2
+            }
+          ],
+          "penaltyStandings": [
+            {
+              "rank": 1,
+              "teamId": "804bebec-4bb8-4c2e-b317-4d078b91d8ed",
+              "team": "arie",
+              "recorded": 4,
+              "scored": 15
+            },
+            {
+              "rank": 2,
+              "teamId": "9686f8c9-f150-43b1-a64e-be174edbd924",
+              "team": "t3",
+              "recorded": 4,
+              "scored": 14
+            },
+            {
+              "rank": 3,
+              "teamId": "456c766a-78bb-4ae7-9d11-5851a9dce7d8",
+              "team": "t1",
+              "recorded": 4,
+              "scored": 13
+            },
+            {
+              "rank": 4,
+              "teamId": "7c470843-cc2d-4294-943a-24f8bdd896d2",
+              "team": "tomaatjes",
+              "recorded": 4,
+              "scored": 12
+            },
+            {
+              "rank": 4,
+              "teamId": "0ce4fbdc-b814-4e8a-ac62-599e5627cc19",
+              "team": "vallende sterren",
+              "recorded": 4,
+              "scored": 12
+            }
+          ]
+        },
+        {
+          "name": "Slands - Poule B",
+          "teams": [
+            {
+              "id": "721573c2-f422-4304-b1a8-0eb51bbeb52c",
+              "name": "frits",
+              "groupName": "Slands",
+              "division": "Slands - Poule B",
+              "fieldType": "groot"
+            },
+            {
+              "id": "82c3da4b-4c40-4cd1-ba2b-c15ad807debe",
+              "name": "t2",
+              "groupName": "Slands",
+              "division": "Slands - Poule B",
+              "fieldType": "groot"
+            },
+            {
+              "id": "00a9741a-baf2-475b-883e-cb58f6363454",
+              "name": "t4",
+              "groupName": "Slands",
+              "division": "Slands - Poule B",
+              "fieldType": "groot"
+            },
+            {
+              "id": "b2772c3e-898a-414a-8c4c-b5432495e3b9",
+              "name": "tomaatjes2",
+              "groupName": "Slands",
+              "division": "Slands - Poule B",
+              "fieldType": "groot"
+            }
+          ],
+          "games": [
+            {
+              "id": "bca98047-952f-4899-9fd6-706f86ee819b",
+              "division": "Slands - Poule B",
+              "round": 2,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T10:44:00",
+              "court": "Veld 1",
+              "homeTeamId": "721573c2-f422-4304-b1a8-0eb51bbeb52c",
+              "homeTeam": "frits",
+              "awayTeamId": "b2772c3e-898a-414a-8c4c-b5432495e3b9",
+              "awayTeam": "tomaatjes2",
+              "homeScore": 3,
+              "awayScore": 4,
+              "homePenalty": 3,
+              "awayPenalty": 4
+            },
+            {
+              "id": "c3d01c16-508c-4314-9e41-b4ef4fbf437d",
+              "division": "Slands - Poule B",
+              "round": 2,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T10:44:00",
+              "court": "Veld 2",
+              "homeTeamId": "82c3da4b-4c40-4cd1-ba2b-c15ad807debe",
+              "homeTeam": "t2",
+              "awayTeamId": "00a9741a-baf2-475b-883e-cb58f6363454",
+              "awayTeam": "t4",
+              "homeScore": 2,
+              "awayScore": 2,
+              "homePenalty": 2,
+              "awayPenalty": 2
+            },
+            {
+              "id": "76dd7866-7028-4026-92d0-88f3c84f02a5",
+              "division": "Slands - Poule B",
+              "round": 5,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T12:56:00",
+              "court": "Veld 1",
+              "homeTeamId": "00a9741a-baf2-475b-883e-cb58f6363454",
+              "homeTeam": "t4",
+              "awayTeamId": "721573c2-f422-4304-b1a8-0eb51bbeb52c",
+              "awayTeam": "frits",
+              "homeScore": 3,
+              "awayScore": 2,
+              "homePenalty": 3,
+              "awayPenalty": 2
+            },
+            {
+              "id": "ff8c5044-1dde-4e53-a0b1-d4a0739eaa46",
+              "division": "Slands - Poule B",
+              "round": 5,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T12:56:00",
+              "court": "Veld 2",
+              "homeTeamId": "82c3da4b-4c40-4cd1-ba2b-c15ad807debe",
+              "homeTeam": "t2",
+              "awayTeamId": "b2772c3e-898a-414a-8c4c-b5432495e3b9",
+              "awayTeam": "tomaatjes2",
+              "homeScore": 4,
+              "awayScore": 4,
+              "homePenalty": 4,
+              "awayPenalty": 4
+            },
+            {
+              "id": "8a906889-c1d7-482e-a6e5-349a0494d692",
+              "division": "Slands - Poule B",
+              "round": 7,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T14:24:00",
+              "court": "Veld 2",
+              "homeTeamId": "00a9741a-baf2-475b-883e-cb58f6363454",
+              "homeTeam": "t4",
+              "awayTeamId": "b2772c3e-898a-414a-8c4c-b5432495e3b9",
+              "awayTeam": "tomaatjes2",
+              "homeScore": 4,
+              "awayScore": 4,
+              "homePenalty": 2,
+              "awayPenalty": 3
+            },
+            {
+              "id": "df0f4120-ae25-48d7-894f-50cfa12c8ae3",
+              "division": "Slands - Poule B",
+              "round": 7,
+              "stage": "Poule",
+              "startsAt": "2026-12-24T14:24:00",
+              "court": "Veld 1",
+              "homeTeamId": "721573c2-f422-4304-b1a8-0eb51bbeb52c",
+              "homeTeam": "frits",
+              "awayTeamId": "82c3da4b-4c40-4cd1-ba2b-c15ad807debe",
+              "awayTeam": "t2",
+              "homeScore": 5,
+              "awayScore": 3,
+              "homePenalty": 3,
+              "awayPenalty": 3
+            }
+          ],
+          "standings": [
+            {
+              "teamId": "b2772c3e-898a-414a-8c4c-b5432495e3b9",
+              "team": "tomaatjes2",
+              "played": 3,
+              "wins": 1,
+              "draws": 2,
+              "losses": 0,
+              "goalsFor": 12,
+              "goalsAgainst": 11,
+              "goalDifference": 1,
+              "points": 4
+            },
+            {
+              "teamId": "00a9741a-baf2-475b-883e-cb58f6363454",
+              "team": "t4",
+              "played": 3,
+              "wins": 1,
+              "draws": 2,
+              "losses": 0,
+              "goalsFor": 9,
+              "goalsAgainst": 8,
+              "goalDifference": 1,
+              "points": 4
+            },
+            {
+              "teamId": "721573c2-f422-4304-b1a8-0eb51bbeb52c",
+              "team": "frits",
+              "played": 3,
+              "wins": 1,
+              "draws": 0,
+              "losses": 2,
+              "goalsFor": 10,
+              "goalsAgainst": 10,
+              "goalDifference": 0,
+              "points": 2
+            },
+            {
+              "teamId": "82c3da4b-4c40-4cd1-ba2b-c15ad807debe",
+              "team": "t2",
+              "played": 3,
+              "wins": 0,
+              "draws": 2,
+              "losses": 1,
+              "goalsFor": 9,
+              "goalsAgainst": 11,
+              "goalDifference": -2,
+              "points": 2
+            }
+          ],
+          "penaltyStandings": [
+            {
+              "rank": 1,
+              "teamId": "b2772c3e-898a-414a-8c4c-b5432495e3b9",
+              "team": "tomaatjes2",
+              "recorded": 3,
+              "scored": 11
+            },
+            {
+              "rank": 2,
+              "teamId": "82c3da4b-4c40-4cd1-ba2b-c15ad807debe",
+              "team": "t2",
+              "recorded": 3,
+              "scored": 9
+            },
+            {
+              "rank": 3,
+              "teamId": "721573c2-f422-4304-b1a8-0eb51bbeb52c",
+              "team": "frits",
+              "recorded": 3,
+              "scored": 8
+            },
+            {
+              "rank": 4,
+              "teamId": "00a9741a-baf2-475b-883e-cb58f6363454",
+              "team": "t4",
+              "recorded": 3,
+              "scored": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
