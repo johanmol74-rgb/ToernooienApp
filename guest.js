@@ -27,12 +27,15 @@ function matchCard(game) {
   </article>`;
 }
 
+const standingsIdentityColumns = '<col class="standings-rank"><col class="standings-team">';
+
 function penaltyStandingsTable(rows, highlightedTeamIds) {
   if (!Array.isArray(rows)) {
     return '<p class="empty">Strafworpenstand niet beschikbaar. Publiceer het toernooi opnieuw.</p>';
   }
-  return `<div class="table-wrap"><table class="penalty-standings">
-    <thead><tr><th>#</th><th>Team</th><th>Ingevoerd</th><th>Strafworpen</th></tr></thead>
+  return `<div class="table-wrap"><table class="standings-table penalty-standings">
+    <colgroup>${standingsIdentityColumns}<col class="penalty-recorded"><col class="penalty-total"></colgroup>
+    <thead><tr><th>#</th><th>Team</th><th>Ingevoerd</th><th>Totaal</th></tr></thead>
     <tbody>${rows.map(row => `<tr${highlightedTeamIds?.has(row.teamId) ? ' class="team-highlight"' : ""}>
       <td>${row.rank}</td><td>${escapeHtml(row.team)}</td><td>${row.recorded}</td><td><strong>${row.scored}</strong></td>
     </tr>`).join("") || '<tr><td colspan="4">Nog geen strafworpenstand beschikbaar.</td></tr>'}</tbody>
@@ -98,7 +101,21 @@ function renderDashboard(data) {
       if (fits()) lower = zoom;
       else upper = zoom;
     }
-    document.body.style.zoom = String(lower || upper);
+    let zoom = (lower || upper) * .98;
+    document.body.style.zoom = String(zoom);
+    while (!fits() && zoom > .001) {
+      zoom *= .9;
+      document.body.style.zoom = String(zoom);
+    }
+  }
+
+  function layoutDashboard() {
+    arrangeMatches();
+    fitDashboard();
+    if (document.body.style.zoom) {
+      arrangeMatches();
+      fitDashboard();
+    }
   }
 
   function showDivision() {
@@ -130,7 +147,8 @@ function renderDashboard(data) {
         </div>` : '<p class="empty">Er zijn nog geen wedstrijden gepubliceerd.</p>'}
       </section>
       <div class="dashboard-sidebar">
-        <section class="panel"><h2>Stand</h2><div class="table-wrap"><table>
+        <section class="panel"><h2>Stand</h2><div class="table-wrap"><table class="standings-table">
+          <colgroup>${standingsIdentityColumns}<col span="6"></colgroup>
           <thead><tr><th>#</th><th>Team</th><th>G</th><th>W</th><th>G</th><th>V</th><th>Saldo</th><th>Pnt</th></tr></thead>
           <tbody>${standings || '<tr><td colspan="8">Nog geen teams in deze poule.</td></tr>'}</tbody>
         </table></div>
@@ -139,17 +157,13 @@ function renderDashboard(data) {
       </div>
     </div>`;
     content.querySelector(".dashboard-sidebar").append(qrCode);
-    arrangeMatches();
-    fitDashboard();
-    if (document.body.style.zoom) arrangeMatches();
+    layoutDashboard();
   }
 
   showDivision();
   window.addEventListener("resize", () => {
     document.body.style.zoom = "";
-    arrangeMatches();
-    fitDashboard();
-    if (document.body.style.zoom) arrangeMatches();
+    layoutDashboard();
   });
   window.setInterval(() => {
     if (selectedTournament.divisions.length < 2) return;
@@ -255,7 +269,8 @@ function renderTeamApp(data) {
     return divisions.map(division => `<section class="content-card">
       <h2>${escapeHtml(division.name)}</h2>
       <h3>Wedstrijdstand</h3>
-      <div class="table-wrap"><table>
+      <div class="table-wrap"><table class="standings-table">
+        <colgroup>${standingsIdentityColumns}<col span="3"></colgroup>
         <thead><tr><th>#</th><th>Team</th><th>G</th><th>Saldo</th><th>Pnt</th></tr></thead>
         <tbody>${division.standings.map((row, index) => `<tr class="${shownIds.has(row.teamId) ? "team-highlight" : ""}">
           <td>${index + 1}</td><td>${escapeHtml(row.team)}</td><td>${row.played}</td>

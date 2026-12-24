@@ -69,6 +69,14 @@ body[data-view="dashboard"] .dashboard-sidebar td { padding: .3rem .4rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .45rem .5rem; border-bottom: 1px solid var(--line); text-align: left; }
 th { background: var(--soft); color: var(--green); }
+.standings-table { table-layout: fixed; }
+.standings-table .standings-rank { width: 8%; }
+.standings-table .standings-team { width: 32%; }
+.standings-table .penalty-recorded { width: 50%; }
+.standings-table .penalty-total { width: 10%; }
+.standings-table td { overflow-wrap: anywhere; }
+body[data-view="teams"] .standings-table .penalty-recorded { width: 40%; }
+body[data-view="teams"] .standings-table .penalty-total { width: 20%; }
 .empty { padding: .75rem; color: var(--muted); }
 .team-controls { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: 1rem; margin-bottom: 1rem; }
 .team-controls label { display: grid; gap: .35rem; font-weight: 700; }
@@ -113,7 +121,6 @@ body[data-view="teams"] .brand { font-size: 1.05rem; }
 .content-card .match:last-child { border-bottom: 0; }
 .content-card table { font-size: .88rem; }
 .content-card th, .content-card td { padding: .5rem .35rem; }
-.penalty-standings td { overflow-wrap: anywhere; }
 .team-highlight { background: #e8f0ec; font-weight: 700; }
 .rules-list { display: grid; gap: .65rem; margin: 0; padding-left: 1.2rem; }
 .rules-list li { padding-left: .2rem; }
