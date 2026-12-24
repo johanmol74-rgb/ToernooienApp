@@ -27,6 +27,18 @@ function matchCard(game) {
   </article>`;
 }
 
+function penaltyStandingsTable(rows, highlightedTeamIds) {
+  if (!Array.isArray(rows)) {
+    return '<p class="empty">Strafworpenstand niet beschikbaar. Publiceer het toernooi opnieuw.</p>';
+  }
+  return `<div class="table-wrap"><table class="penalty-standings">
+    <thead><tr><th>#</th><th>Team</th><th>Ingevoerd</th><th>Strafworpen</th></tr></thead>
+    <tbody>${rows.map(row => `<tr${highlightedTeamIds?.has(row.teamId) ? ' class="team-highlight"' : ""}>
+      <td>${row.rank}</td><td>${escapeHtml(row.team)}</td><td>${row.recorded}</td><td><strong>${row.scored}</strong></td>
+    </tr>`).join("") || '<tr><td colspan="4">Nog geen strafworpenstand beschikbaar.</td></tr>'}</tbody>
+  </table></div>`;
+}
+
 function renderDashboard(data) {
   const selectedTournament = data.tournaments.find(tournament => tournament.id === data.activeTournamentId);
   if (!selectedTournament) {
@@ -121,7 +133,9 @@ function renderDashboard(data) {
         <section class="panel"><h2>Stand</h2><div class="table-wrap"><table>
           <thead><tr><th>#</th><th>Team</th><th>G</th><th>W</th><th>G</th><th>V</th><th>Saldo</th><th>Pnt</th></tr></thead>
           <tbody>${standings || '<tr><td colspan="8">Nog geen teams in deze poule.</td></tr>'}</tbody>
-        </table></div></section>
+        </table></div>
+        <h3>Strafworpenstand</h3>
+        ${penaltyStandingsTable(division.penaltyStandings)}</section>
       </div>
     </div>`;
     content.querySelector(".dashboard-sidebar").append(qrCode);
@@ -240,6 +254,7 @@ function renderTeamApp(data) {
       division.teams.some(team => shownIds.has(team.id)));
     return divisions.map(division => `<section class="content-card">
       <h2>${escapeHtml(division.name)}</h2>
+      <h3>Wedstrijdstand</h3>
       <div class="table-wrap"><table>
         <thead><tr><th>#</th><th>Team</th><th>G</th><th>Saldo</th><th>Pnt</th></tr></thead>
         <tbody>${division.standings.map((row, index) => `<tr class="${shownIds.has(row.teamId) ? "team-highlight" : ""}">
@@ -247,6 +262,8 @@ function renderTeamApp(data) {
           <td>${row.goalDifference}</td><td><strong>${row.points}</strong></td>
         </tr>`).join("") || '<tr><td colspan="5">Nog geen standen beschikbaar.</td></tr>'}</tbody>
       </table></div>
+      <h3>Strafworpenstand</h3>
+      ${penaltyStandingsTable(division.penaltyStandings, shownIds)}
     </section>`).join("") || '<section class="content-card empty">Selecteer een team om de poulestand te bekijken.</section>';
   }
 

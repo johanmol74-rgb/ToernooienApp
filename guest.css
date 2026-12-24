@@ -49,9 +49,11 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .presentation-title p { margin: 0; color: var(--muted); }
 .dashboard-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; gap: 1rem; }
 .dashboard-match-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; }
-.dashboard-sidebar { display: grid; grid-template-rows: minmax(22rem, 1fr) auto; gap: 1rem; min-width: 0; }
+.dashboard-sidebar { display: grid; grid-template-rows: minmax(35rem, 1fr) auto; gap: 1rem; min-width: 0; }
 .dashboard-sidebar .app-qr { position: static; width: 100%; }
 .dashboard-columns .panel { min-width: 0; }
+body[data-view="dashboard"] .dashboard-sidebar th,
+body[data-view="dashboard"] .dashboard-sidebar td { padding: .3rem .4rem; }
 .dashboard-columns .match-top span { min-width: 0; overflow-wrap: anywhere; }
 .dashboard-columns .match-top span:last-child { text-align: right; }
 .dashboard-columns .match-teams span:first-child { min-width: 0; overflow-wrap: anywhere; }
@@ -104,12 +106,14 @@ body[data-view="teams"] .brand { font-size: 1.05rem; }
 .team-tab-panel { display: grid; gap: .75rem; }
 .content-card { min-width: 0; padding: .9rem; border: 1px solid var(--line); border-radius: .85rem; background: white; box-shadow: 0 3px 14px #19372908; }
 .content-card h2 { margin: 0 0 .7rem; color: var(--ink); font-size: 1.05rem; }
+.content-card h3 { margin: 1rem 0 .5rem; color: var(--green); font-size: 1rem; }
 .booklet-link { display: inline-flex; align-items: center; min-height: 2.7rem; padding: .5rem .85rem; border-radius: .5rem; background: var(--green); color: white; font-weight: 700; text-decoration: none; }
 .booklet-link:hover { background: var(--green-dark); }
 .content-card .match { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
 .content-card .match:last-child { border-bottom: 0; }
 .content-card table { font-size: .88rem; }
 .content-card th, .content-card td { padding: .5rem .35rem; }
+.penalty-standings td { overflow-wrap: anywhere; }
 .team-highlight { background: #e8f0ec; font-weight: 700; }
 .rules-list { display: grid; gap: .65rem; margin: 0; padding-left: 1.2rem; }
 .rules-list li { padding-left: .2rem; }
