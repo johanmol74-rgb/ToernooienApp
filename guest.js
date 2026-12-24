@@ -25,36 +25,17 @@ function matchCard(game) {
 }
 
 function renderDashboard(data) {
-  if (!data.tournaments.length) {
-    content.innerHTML = '<section class="panel empty">Er zijn nog geen toernooien gepubliceerd.</section>';
+  const selectedTournament = data.tournaments.find(tournament => tournament.id === data.activeTournamentId);
+  if (!selectedTournament) {
+    content.innerHTML = '<section class="panel empty">Er is geen actief toernooi gepubliceerd.</section>';
     return;
   }
 
-  content.innerHTML = `<div class="toolbar">
-    <label>Toernooi<select id="dashboard-tournament"></select></label>
-    <button class="button-secondary" id="previous-pool" type="button" aria-label="Vorige poule">← Vorige poule</button>
-    <button class="button-secondary" id="next-pool" type="button" aria-label="Volgende poule">Volgende poule →</button>
-    <button class="button" id="toggle-rotation" type="button">Pauzeer presentatie</button>
-  </div>
-  <section id="presentation"></section>`;
-
-  const tournamentSelect = document.querySelector("#dashboard-tournament");
-  const presentation = document.querySelector("#presentation");
-  let selectedTournament = data.tournaments[0];
   let divisionIndex = 0;
-  let rotating = true;
-  tournamentSelect.innerHTML = data.tournaments.map(tournament =>
-    `<option value="${escapeHtml(tournament.id)}">${escapeHtml(tournament.name)}</option>`
-  ).join("");
-  if (data.tournaments.some(tournament => tournament.id === data.activeTournamentId)) {
-    tournamentSelect.value = data.activeTournamentId;
-  }
-
   function showDivision() {
-    selectedTournament = data.tournaments.find(tournament => tournament.id === tournamentSelect.value) || data.tournaments[0];
     const divisions = selectedTournament.divisions;
     if (!divisions.length) {
-      presentation.innerHTML = `<section class="panel empty"><h1>${escapeHtml(selectedTournament.name)}</h1>Er zijn nog geen poules gepubliceerd.</section>`;
+      content.innerHTML = `<section class="panel empty"><h1>${escapeHtml(selectedTournament.name)}</h1>Er zijn nog geen poules gepubliceerd.</section>`;
       return;
     }
 
@@ -67,7 +48,7 @@ function renderDashboard(data) {
       <td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td>
       <td>${row.goalDifference}</td><td><strong>${row.points}</strong></td>
     </tr>`).join("");
-    presentation.innerHTML = `<div class="presentation-title">
+    content.innerHTML = `<div class="presentation-title">
       <div><p>${escapeHtml(selectedTournament.name)} · ${escapeHtml(dateLabel(selectedTournament.eventDate))}</p><h1>${escapeHtml(division.name)}</h1></div>
       <p>Poule ${divisionIndex + 1} van ${divisions.length}</p>
     </div>
@@ -84,25 +65,9 @@ function renderDashboard(data) {
     </div>`;
   }
 
-  tournamentSelect.addEventListener("change", () => {
-    divisionIndex = 0;
-    showDivision();
-  });
-  document.querySelector("#previous-pool").addEventListener("click", () => {
-    divisionIndex--;
-    showDivision();
-  });
-  document.querySelector("#next-pool").addEventListener("click", () => {
-    divisionIndex++;
-    showDivision();
-  });
-  document.querySelector("#toggle-rotation").addEventListener("click", event => {
-    rotating = !rotating;
-    event.currentTarget.textContent = rotating ? "Pauzeer presentatie" : "Hervat presentatie";
-  });
   showDivision();
   window.setInterval(() => {
-    if (!rotating || selectedTournament.divisions.length < 2) return;
+    if (selectedTournament.divisions.length < 2) return;
     divisionIndex++;
     showDivision();
   }, 20000);

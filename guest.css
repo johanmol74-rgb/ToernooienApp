@@ -20,6 +20,7 @@ a { color: var(--green); }
 .brand span { color: #d9ebe2; font-weight: 500; }
 .guest-header nav { display: flex; flex-wrap: wrap; gap: .75rem; }
 .guest-header nav a { color: white; text-decoration: none; }
+body[data-view="dashboard"] .guest-header nav { display: none; }
 main { max-width: 1300px; margin: 1.25rem auto; padding: 0 1rem 2rem; }
 .loading { padding: 1rem; }
 .guest-footer { max-width: 1300px; margin: 1rem auto; padding: 1rem; color: var(--muted); font-size: .9rem; }
