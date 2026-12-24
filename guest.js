@@ -38,6 +38,39 @@ function renderDashboard(data) {
   if (!qrCode) throw new Error("De QR-code voor de telefoon-app ontbreekt.");
   let divisionIndex = 0;
 
+  function arrangeMatches() {
+    const columns = content.querySelector(".dashboard-match-columns");
+    if (!columns) return;
+    const [left, right] = columns.children;
+    left.append(...right.children);
+    if (window.innerWidth <= 800) return;
+
+    const sidebar = content.querySelector(".dashboard-sidebar");
+    const panel = content.querySelector(".dashboard-matches");
+    // Meet de zijbalk zonder dat de wedstrijdlijst hem uitrekt.
+    sidebar.style.alignSelf = "start";
+    const style = window.getComputedStyle(panel);
+    const zoom = Number(document.body.style.zoom) || 1;
+    const bottom = sidebar.getBoundingClientRect().bottom
+      - (parseFloat(style.paddingBottom) + parseFloat(style.borderBottomWidth)) * zoom;
+    const availableHeight = bottom - left.getBoundingClientRect().top;
+    const cards = [...left.children];
+    const overflowIndex = cards.findIndex(card => card.getBoundingClientRect().bottom > bottom);
+    const split = overflowIndex < 0 ? cards.length : Math.max(1, overflowIndex);
+    right.append(...cards.slice(split));
+
+    while (right.firstElementChild) {
+      const card = right.firstElementChild;
+      const limit = Math.max(availableHeight, right.getBoundingClientRect().height);
+      left.append(card);
+      if (left.getBoundingClientRect().height > limit) {
+        right.prepend(card);
+        break;
+      }
+    }
+    sidebar.style.alignSelf = "";
+  }
+
   function fitDashboard() {
     document.body.style.zoom = "";
     if (window.innerWidth < 1600 || window.innerHeight < 900) return;
@@ -68,7 +101,6 @@ function renderDashboard(data) {
     divisionIndex = (divisionIndex + divisions.length) % divisions.length;
     const division = divisions[divisionIndex];
     const games = gamesByStartTime(division.games);
-    const split = Math.ceil(games.length / 2);
     const standings = division.standings.map((row, index) => `<tr>
       <td>${index + 1}</td><td>${escapeHtml(row.team)}</td><td>${row.played}</td>
       <td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td>
@@ -81,8 +113,8 @@ function renderDashboard(data) {
     <div class="dashboard-columns">
       <section class="panel dashboard-matches"><h2>Programma en uitslagen</h2>
         ${games.length ? `<div class="dashboard-match-columns">
-          <div class="match-list">${games.slice(0, split).map(matchCard).join("")}</div>
-          <div class="match-list">${games.slice(split).map(matchCard).join("")}</div>
+          <div class="match-list">${games.map(matchCard).join("")}</div>
+          <div class="match-list"></div>
         </div>` : '<p class="empty">Er zijn nog geen wedstrijden gepubliceerd.</p>'}
       </section>
       <div class="dashboard-sidebar">
@@ -93,11 +125,18 @@ function renderDashboard(data) {
       </div>
     </div>`;
     content.querySelector(".dashboard-sidebar").append(qrCode);
+    arrangeMatches();
     fitDashboard();
+    if (document.body.style.zoom) arrangeMatches();
   }
 
   showDivision();
-  window.addEventListener("resize", fitDashboard);
+  window.addEventListener("resize", () => {
+    document.body.style.zoom = "";
+    arrangeMatches();
+    fitDashboard();
+    if (document.body.style.zoom) arrangeMatches();
+  });
   window.setInterval(() => {
     if (selectedTournament.divisions.length < 2) return;
     divisionIndex++;

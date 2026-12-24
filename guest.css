@@ -47,10 +47,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .presentation-title > p { flex: 0 0 auto; white-space: nowrap; }
 .presentation-title h1 { margin: 0; color: var(--green); font-size: clamp(1.7rem, 3vw, 2.6rem); }
 .presentation-title p { margin: 0; color: var(--muted); }
-.dashboard-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.dashboard-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; gap: 1rem; }
 .dashboard-match-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; }
-.dashboard-sidebar { display: grid; gap: 1rem; min-width: 0; }
-.dashboard-sidebar .app-qr { position: static; justify-self: center; width: min(100%, 220px); }
+.dashboard-sidebar { display: grid; grid-template-rows: minmax(22rem, 1fr) auto; gap: 1rem; min-width: 0; }
+.dashboard-sidebar .app-qr { position: static; width: 100%; }
 .dashboard-columns .panel { min-width: 0; }
 .dashboard-columns .match-top span { min-width: 0; overflow-wrap: anywhere; }
 .dashboard-columns .match-top span:last-child { text-align: right; }
