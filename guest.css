@@ -43,10 +43,19 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .button:hover { background: var(--green-dark); }
 .button-secondary { color: var(--green); font-weight: 700; }
 .presentation-title { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 0 0 1rem; }
+.presentation-title > div { min-width: 0; overflow-wrap: anywhere; }
+.presentation-title > p { flex: 0 0 auto; white-space: nowrap; }
 .presentation-title h1 { margin: 0; color: var(--green); font-size: clamp(1.7rem, 3vw, 2.6rem); }
 .presentation-title p { margin: 0; color: var(--muted); }
-.dashboard-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; gap: 1rem; }
-.dashboard-columns .app-qr { position: static; width: min(100%, 220px); }
+.dashboard-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: 1rem; }
+.dashboard-match-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; }
+.dashboard-sidebar { display: grid; gap: 1rem; min-width: 0; }
+.dashboard-sidebar .app-qr { position: static; justify-self: center; width: min(100%, 220px); }
+.dashboard-columns .panel { min-width: 0; }
+.dashboard-columns .match-top span { min-width: 0; overflow-wrap: anywhere; }
+.dashboard-columns .match-top span:last-child { text-align: right; }
+.dashboard-columns .match-teams span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.dashboard-columns td { overflow-wrap: anywhere; }
 .panel h2, .division-card h2 { margin: 0 0 .75rem; color: var(--green); }
 .panel h3 { margin: 1rem 0 .5rem; color: var(--green); }
 .match-list { display: grid; gap: .55rem; }
@@ -111,10 +120,13 @@ body[data-view="teams"] .brand { font-size: 1.05rem; }
 .team-details dd { margin: 0; font-weight: 700; text-align: right; }
 
 @media (min-width: 1050px) {
-  body[data-view="dashboard"] main { min-height: calc(100vh - 130px); }
-  body[data-view="dashboard"] .presentation-title h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+  body[data-view="dashboard"] .presentation-title h1 { font-size: clamp(2rem, 2.4vw, 2.5rem); line-height: 1.15; }
   body[data-view="dashboard"] .match { padding: .8rem; }
   body[data-view="dashboard"] td, body[data-view="dashboard"] th { padding: .6rem; }
+}
+
+@media (min-width: 1600px) {
+  body[data-view="dashboard"] main { max-width: none; margin: 1rem auto; padding: 0 1.25rem 1rem; }
 }
 
 @media (max-width: 800px) {
@@ -123,12 +135,13 @@ body[data-view="teams"] .brand { font-size: 1.05rem; }
   .app-qr h2, .app-qr p, .app-qr a { grid-column: 1; }
   .app-qr svg { grid-column: 2; grid-row: 1 / span 3; }
   .dashboard-columns { grid-template-columns: 1fr; }
-  .dashboard-columns .app-qr { width: 100%; }
+  .dashboard-sidebar .app-qr { width: 100%; }
 }
 
 @media (max-width: 560px) {
   .guest-header { align-items: start; flex-direction: column; }
   .team-controls { grid-template-columns: 1fr; }
+  .dashboard-match-columns { grid-template-columns: 1fr; }
   .presentation-title { align-items: start; flex-direction: column; }
   .app-qr { grid-template-columns: minmax(0, 1fr) 105px; }
   .team-picker-row { grid-template-columns: 1fr; }

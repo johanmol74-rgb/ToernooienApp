@@ -17,6 +17,9 @@ const scoreText = game => game.homeScore === null || game.awayScore === null
   ? "Nog niet gespeeld"
   : `${game.homeScore} – ${game.awayScore}`;
 
+const gamesByStartTime = games =>
+  [...games].sort((left, right) => new Date(left.startsAt) - new Date(right.startsAt));
+
 function matchCard(game) {
   return `<article class="match">
     <div class="match-top"><span>${dateTime(game.startsAt)} · Ronde ${game.round}${game.stage === "Finale" ? " · Finale" : ""}</span><span>${escapeHtml(game.court || "Veld volgt")}</span></div>
@@ -34,17 +37,38 @@ function renderDashboard(data) {
   const qrCode = document.querySelector(".app-qr");
   if (!qrCode) throw new Error("De QR-code voor de telefoon-app ontbreekt.");
   let divisionIndex = 0;
+
+  function fitDashboard() {
+    document.body.style.zoom = "";
+    if (window.innerWidth < 1600 || window.innerHeight < 900) return;
+    const fits = () => document.documentElement.scrollHeight <= window.innerHeight
+      && document.documentElement.scrollWidth <= window.innerWidth;
+    if (fits()) return;
+
+    let lower = 0;
+    let upper = 1;
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const zoom = (lower + upper) / 2;
+      document.body.style.zoom = String(zoom);
+      if (fits()) lower = zoom;
+      else upper = zoom;
+    }
+    document.body.style.zoom = String(lower || upper);
+  }
+
   function showDivision() {
+    document.body.style.zoom = "";
     const divisions = selectedTournament.divisions;
     if (!divisions.length) {
       content.innerHTML = `<section class="panel empty"><h1>${escapeHtml(selectedTournament.name)}</h1>Er zijn nog geen poules gepubliceerd.</section>`;
+      fitDashboard();
       return;
     }
 
     divisionIndex = (divisionIndex + divisions.length) % divisions.length;
     const division = divisions[divisionIndex];
-    const completed = division.games.filter(game => game.homeScore !== null && game.awayScore !== null);
-    const upcoming = division.games.filter(game => game.homeScore === null || game.awayScore === null);
+    const games = gamesByStartTime(division.games);
+    const split = Math.ceil(games.length / 2);
     const standings = division.standings.map((row, index) => `<tr>
       <td>${index + 1}</td><td>${escapeHtml(row.team)}</td><td>${row.played}</td>
       <td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td>
@@ -55,21 +79,25 @@ function renderDashboard(data) {
       <p>Poule ${divisionIndex + 1} van ${divisions.length}</p>
     </div>
     <div class="dashboard-columns">
-      <section class="panel"><h2>Programma</h2><div class="match-list">
-        ${upcoming.length ? upcoming.map(matchCard).join("") : '<p class="empty">Alle wedstrijden zijn gespeeld.</p>'}
-      </div></section>
-      <section class="panel"><h2>Stand</h2><div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>Team</th><th>G</th><th>W</th><th>G</th><th>V</th><th>Saldo</th><th>Pnt</th></tr></thead>
-        <tbody>${standings || '<tr><td colspan="8">Nog geen teams in deze poule.</td></tr>'}</tbody>
-      </table></div></section>
-      <section class="panel dashboard-results"><h2>Laatste uitslagen</h2><div class="match-list">
-        ${completed.length ? completed.slice().reverse().slice(0, 5).map(matchCard).join("") : '<p class="empty">Er zijn nog geen uitslagen.</p>'}
-      </div></section>
+      <section class="panel dashboard-matches"><h2>Programma en uitslagen</h2>
+        ${games.length ? `<div class="dashboard-match-columns">
+          <div class="match-list">${games.slice(0, split).map(matchCard).join("")}</div>
+          <div class="match-list">${games.slice(split).map(matchCard).join("")}</div>
+        </div>` : '<p class="empty">Er zijn nog geen wedstrijden gepubliceerd.</p>'}
+      </section>
+      <div class="dashboard-sidebar">
+        <section class="panel"><h2>Stand</h2><div class="table-wrap"><table>
+          <thead><tr><th>#</th><th>Team</th><th>G</th><th>W</th><th>G</th><th>V</th><th>Saldo</th><th>Pnt</th></tr></thead>
+          <tbody>${standings || '<tr><td colspan="8">Nog geen teams in deze poule.</td></tr>'}</tbody>
+        </table></div></section>
+      </div>
     </div>`;
-    content.querySelector(".dashboard-columns").append(qrCode);
+    content.querySelector(".dashboard-sidebar").append(qrCode);
+    fitDashboard();
   }
 
   showDivision();
+  window.addEventListener("resize", fitDashboard);
   window.setInterval(() => {
     if (selectedTournament.divisions.length < 2) return;
     divisionIndex++;
@@ -159,19 +187,12 @@ function renderTeamApp(data) {
   }
 
   function renderSchedulePanel(shownIds) {
-    const matchGames = selectedTournament.divisions
+    const matchGames = gamesByStartTime(selectedTournament.divisions
       .flatMap(division => division.games)
-      .filter(game => shownIds.has(game.homeTeamId) || shownIds.has(game.awayTeamId))
-      .sort((left, right) => new Date(left.startsAt) - new Date(right.startsAt));
-    const upcoming = matchGames.filter(game => game.homeScore === null || game.awayScore === null);
-    const completed = matchGames.filter(game => game.homeScore !== null && game.awayScore !== null).reverse();
+      .filter(game => shownIds.has(game.homeTeamId) || shownIds.has(game.awayTeamId)));
     return `<section class="content-card">
-      <h2>Programma</h2>
-      <div class="match-list">${upcoming.length ? upcoming.map(matchCard).join("") : '<p class="empty">Geen wedstrijden meer op het programma.</p>'}</div>
-    </section>
-    <section class="content-card">
-      <h2>Uitslagen</h2>
-      <div class="match-list">${completed.length ? completed.map(matchCard).join("") : '<p class="empty">Er zijn nog geen uitslagen.</p>'}</div>
+      <h2>Programma en uitslagen</h2>
+      <div class="match-list">${matchGames.length ? matchGames.map(matchCard).join("") : '<p class="empty">Voor deze teams zijn nog geen wedstrijden gepubliceerd.</p>'}</div>
     </section>`;
   }
 
